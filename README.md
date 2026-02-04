@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+# 🌱 Personal Growth — Your All-in-One Growth App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, modern React + TypeScript app built to help you track your progress and grow every day.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📦 Features
 
-## React Compiler
+✅ **Expense Tracker**  
+Track your spending with categories, budgets, and visual charts — build financial awareness.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+✅ **Weekly Planner**  
+Plan your week with customizable goals, tasks, and daily check-ins. Stay focused and intentional.
 
-## Expanding the ESLint configuration
+✅ **To-Do List**  
+Organize your daily tasks with priorities, and due dates. Never miss a thing.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+✅ **Habit Tracker**  
+Build consistent habits with streaks, goals, and daily check-ins. Small steps, big results.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+✅ **Article Suggestions**  
+browse curated articles on personal development — grow your knowledge with smart recommendations.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🚀 Tech Stack
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Frontend**: React + TypeScript
+- **Styling**: CSS
+- **State Management**: React Context
+- **Deployment**: vite
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📝 How to Run Locally
+
+```bash
+# Clone the repo
+git clone https://github.com/yourusername/personal-growth.git
+
+# Install dependencies
+npm install
+
+# Start the app
+npm run dev
 ```
