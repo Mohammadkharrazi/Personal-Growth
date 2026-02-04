@@ -1,0 +1,17 @@
+.transactionsList {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f0f0f0;
+  max-height: 400px;
+  overflow: scroll;
+}
+
+.transactionsList h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.listPlaceHolder {
+  color: #25252596;
+  text-align: center;
+}

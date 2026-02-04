@@ -1,0 +1,57 @@
+.habitItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.goodHabit {
+  background: #e8f5e9;
+  border-left: 4px solid #4caf50;
+}
+
+.badHabit {
+  background: #ffebee;
+  border-left: 4px solid #ff6b6b;
+}
+
+.habitIcon {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.goodHabit .habitIcon {
+  color: #4caf50;
+}
+
+.badHabit .habitIcon {
+  color: #ff6b6b;
+}
+
+.habitName {
+  flex: 1;
+  color: #333;
+  font-weight: 600;
+}
+
+.habitStreak {
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.deleteBtn {
+  color: #ff6b6b;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  background-color: inherit;
+  border: none;
+  align-self: center;
+  transition: all 0.2s;
+}
+
+.deleteBtn:hover {
+  text-decoration: underline;
+}

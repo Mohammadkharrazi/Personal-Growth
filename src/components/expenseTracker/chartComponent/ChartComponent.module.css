@@ -1,0 +1,9 @@
+.chartPlaceholder {
+  height: 400px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+}

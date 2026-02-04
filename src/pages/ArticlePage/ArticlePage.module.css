@@ -1,0 +1,14 @@
+.articlesPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.articlesContainer {
+  padding: 2rem 3rem;
+}
+
+.articleCardsContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}

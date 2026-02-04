@@ -1,0 +1,97 @@
+.noteListRight {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  min-height: 200px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.sectionHeader h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.addBtn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.habitsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.habitPlaceHolder {
+  text-align: center;
+  margin-top: 1rem;
+  color: #747373;
+}
+
+.habitSection h4 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.habitItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.goodHabit {
+  background: #e8f5e9;
+  border-left: 4px solid #4caf50;
+}
+
+.badHabit {
+  background: #ffebee;
+  border-left: 4px solid #ff6b6b;
+}
+
+.habitIcon {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.goodHabit .habitIcon {
+  color: #4caf50;
+}
+
+.badHabit .habitIcon {
+  color: #ff6b6b;
+}
+
+.habitName {
+  flex: 1;
+  color: #333;
+  font-weight: 600;
+}
+
+.habitStreak {
+  color: #999;
+  font-size: 0.85rem;
+}

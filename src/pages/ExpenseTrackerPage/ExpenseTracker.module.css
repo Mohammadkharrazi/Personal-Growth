@@ -1,0 +1,39 @@
+.expenseTrackerPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.expenseTrackerContent {
+  padding: 2rem 3rem;
+}
+
+.expenseMain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.expenseLeft,
+.expenseRight {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.expenseRight {
+  height: max-content;
+}
+
+.expenseLeft h3,
+.expenseRight h3 {
+  margin: 0 0 1.5rem 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 1200px) {
+  .expenseMain {
+    grid-template-columns: 1fr;
+  }
+}
