@@ -39,6 +39,23 @@
   transition: all 0.3s ease;
 }
 
+.inputDeleteBtn {
+  position: absolute;
+  right: 0;
+  width: 50px;
+  height: 48px;
+  background-color: inherit;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.inputDeleteBtn:hover {
+  background-color: #ff0000b0;
+  color: #fffdfd;
+}
+
 .closeBtn:hover {
   color: #333;
 }

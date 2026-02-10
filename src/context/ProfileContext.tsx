@@ -13,7 +13,7 @@ const initialState: information = {
   errCause: "",
   errMsg: "",
   interests: [{ id: Date.now().toString(), value: "" }],
-  features: ["expense", "note", "planner"],
+  features: ["Expense-Tracker", "Note-List", "Weekly-Planner", "Articles"],
 };
 
 // reducer function for useReducer hook

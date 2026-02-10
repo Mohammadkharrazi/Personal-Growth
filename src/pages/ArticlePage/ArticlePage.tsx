@@ -3,13 +3,13 @@ import styles from "./ArticlePage.module.css";
 
 import ArticleCard from "../../components/Articles/ArticleCard";
 import NavBar from "../../components/navBar/NavBar";
-import WelcomeSection from "../../components/welcomeSection/WelcomeSection";
-import { useEffect, useState } from "react";
-import type { articleData } from "../../@types/articles";
-import { useNavigate } from "react-router";
-import { getFromLocalStorage, getUserIDFromURL } from "../../helpers/helpers";
 import Loader from "../../components/Loader/Loader";
 import ErrorComponent from "../../components/ErrorComponent";
+import WelcomeSection from "../../components/welcomeSection/WelcomeSection";
+import { useEffect, useState } from "react";
+import type { articleData, user } from "../../@types/articles";
+import { useNavigate } from "react-router";
+import { getFromLocalStorage, getUserIDFromURL } from "../../helpers/helpers";
 
 const API_KEY = "db735642d67a440c87d68ff141bc9f45";
 
@@ -25,6 +25,8 @@ function ArticlePage() {
   const [articlesData, setArticlesData] = useState<articleData[]>([]);
   const [isLoding, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [user, setUser] = useState<user>();
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -33,35 +35,31 @@ function ArticlePage() {
         setIsLoading(true);
         setError("");
 
-        const users = getFromLocalStorage("users");
+        const users: user[] = getFromLocalStorage("users");
 
-        const userInterests = users.filter((user) => user.id === userID)[0]
-          .interests;
-
-        const randomInterestIndex = Math.floor(
-          Math.random() * userInterests.length
-        );
-
-        const query =
-          userInterests.length === 1
-            ? userInterests[0].value
-            : userInterests[randomInterestIndex].value;
+        const user = users.filter((obj) => obj.id === userID)[0];
+        setUser(user);
 
         // getting data from API
         const url =
           `https://newsapi.org/v2/everything?` +
-          `q=${query}&` +
+          `q=${query ? query : user.interests[0].value}&` +
           `apiKey=${API_KEY}`;
 
         const res = await fetch(url, { signal: controller.signal });
 
-        if (!res.ok) throw new Error("res error");
+        if (!res.ok)
+          throw new Error("It was an error fetching articles, try again");
 
         const data = await res.json();
 
-        if (data.status !== "ok") throw new Error("data status error");
+        if (data.status !== "ok")
+          throw new Error("An error occurred, try again");
 
-        // generating random numbers to get random articles on every randers
+        if (data.articles.length === 0)
+          throw new Error("Could not find any articles based on this query");
+
+        // generating random numbers to get random articles on every renders
         const randomNumbers = [];
         for (let i = 0; i < 10; i++) {
           const randomNum = Math.floor(Math.random() * data.articles.length);
@@ -76,7 +74,6 @@ function ArticlePage() {
         }
 
         setArticlesData(filteredArticles);
-        console.log(filteredArticles);
         setIsLoading(false);
         setError("");
       } catch (err: any) {
@@ -88,7 +85,7 @@ function ArticlePage() {
     return function () {
       controller.abort();
     };
-  }, [userID]);
+  }, [userID, query]);
   return (
     <div className={styles.articlesPage}>
       <NavBar
@@ -100,19 +97,52 @@ function ArticlePage() {
       <div className={styles.articlesContainer}>
         <WelcomeSection>
           <h2>Welcome to Articles page</h2>
-          <p>
-            Here you can see sugessted articles based on your interests or
-            search for articles
-          </p>
+          <p>Here you can see suggested articles based on your interests</p>
         </WelcomeSection>
         {isLoding && !error && <Loader />}
-        {error && <ErrorComponent message={error} />}
+        {error && (
+          <>
+            <select
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className={styles.dropdown}
+            >
+              <option defaultChecked disabled value="">
+                Filter your articles based on your interests
+              </option>
+              {user?.interests.map((obj) => (
+                <option key={obj.id} value={obj.value}>
+                  {obj.value}
+                </option>
+              ))}
+            </select>
+            <ErrorComponent message={error} />
+          </>
+        )}
         {!isLoding && !error && (
-          <div className={styles.articleCardsContent}>
-            {articlesData.map((obj, index) => (
-              <ArticleCard key={index} article={obj} />
-            ))}
-          </div>
+          <>
+            <select
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className={styles.dropdown}
+            >
+              <option defaultChecked disabled value="">
+                Filter your articles based on your interests
+              </option>
+              {user?.interests.map((obj) =>
+                obj.value ? (
+                  <option key={obj.id} value={obj.value}>
+                    {obj.value}
+                  </option>
+                ) : undefined
+              )}
+            </select>
+            <div className={styles.articleCardsContent}>
+              {articlesData.map((obj, index) => (
+                <ArticleCard key={index} article={obj} />
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>

@@ -1,10 +1,11 @@
 import styles from "./ProfileSetupPage.module.css";
 
+import ErrorComponent from "../../components/ErrorComponent";
 import { useContext, useEffect } from "react";
 import { ProfileContext } from "../../context/ProfileContext";
 import { useNavigate } from "react-router";
-import ErrorComponent from "../../components/ErrorComponent";
 import { getFromLocalStorage, getUserIDFromURL } from "../../helpers/helpers";
+import type { user } from "../../@types/articles";
 
 function ProfileSetupPage() {
   const userID = getUserIDFromURL();
@@ -62,7 +63,7 @@ function ProfileSetupPage() {
       return;
     }
 
-    const users = getFromLocalStorage("users");
+    const users: user[] = getFromLocalStorage("users");
 
     // update user information based on user's input
     const newUsers = users.map((obj) =>
@@ -196,7 +197,7 @@ function ProfileSetupPage() {
               </button>
             </div>
 
-            <div className={styles.formGroup}>
+            {/* <div className={styles.formGroup}>
               <label className={styles.formLabel}>Select Features</label>
               <div className={styles.checkboxGroup}>
                 <div className={styles.checkboxItem}>
@@ -205,7 +206,7 @@ function ProfileSetupPage() {
                     id="expense"
                     className={styles.formCheckbox}
                     defaultChecked
-                    value="expense"
+                    value="Expense-Tracker"
                     onChange={(e) =>
                       dispatch({
                         type: "enterFeatures",
@@ -224,7 +225,7 @@ function ProfileSetupPage() {
                     id="note"
                     defaultChecked
                     className={styles.formCheckbox}
-                    value="note"
+                    value="Note-List"
                     onChange={(e) =>
                       dispatch({
                         type: "enterFeatures",
@@ -240,7 +241,7 @@ function ProfileSetupPage() {
                 <div className={styles.checkboxItem}>
                   <input
                     type="checkbox"
-                    id="planner"
+                    id="Weekly-Planner"
                     defaultChecked
                     className={styles.formCheckbox}
                     value="planner"
@@ -256,9 +257,28 @@ function ProfileSetupPage() {
                     Weekly Planner
                   </label>
                 </div>
+                <div className={styles.checkboxItem}>
+                  <input
+                    type="checkbox"
+                    id="articles"
+                    className={styles.formCheckbox}
+                    defaultChecked
+                    value="Articles"
+                    onChange={(e) =>
+                      dispatch({
+                        type: "enterFeatures",
+                        payload: e.target.value,
+                        checkedPayload: e.target.checked,
+                      })
+                    }
+                  />
+                  <label htmlFor="articles" className={styles.checkboxLabel}>
+                    Articles
+                  </label>
+                </div>
               </div>
               {errCause === "features" && <ErrorComponent message={errMsg} />}
-            </div>
+            </div> */}
 
             <button
               onClick={handleSubmitUser}

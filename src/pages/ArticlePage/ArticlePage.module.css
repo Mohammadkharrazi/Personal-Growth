@@ -12,3 +12,12 @@
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
 }
+
+.dropdown {
+  padding: 0.7rem 0.5rem;
+  background-color: #fff;
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 0.5rem;
+}

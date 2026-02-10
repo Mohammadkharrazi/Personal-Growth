@@ -15,6 +15,8 @@ export interface action {
   type: string;
   payload: string;
   planDataPayload?: planData | any;
+  topicPayload?: string | any;
+  checkedPayload?: boolean;
 }
 
 export interface props {
@@ -40,4 +42,17 @@ export interface contextTypes {
   allPlans: planData[];
   day: string;
   dispatch: (action: action) => void;
+}
+
+interface topicType {
+  topic: string;
+  id: string;
+  priority: number;
+  numberOfHours: number;
+}
+
+export interface planGeneratorInitial {
+  topics: topicType[];
+  studyPerDay: string;
+  daysToStudy: string[];
 }
