@@ -73,7 +73,7 @@ function ProfileSetupPage() {
     );
 
     localStorage.setItem("users", JSON.stringify(newUsers));
-    navigate(`/Note-List?user_id=${userID}`);
+    navigate(`/ProfilePage?user_id=${userID}`);
   }
 
   return (

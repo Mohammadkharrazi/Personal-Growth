@@ -39,3 +39,31 @@
   margin: 0.25rem 0 0 0;
   color: #999;
 }
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltipText {
+  opacity: 0;
+  width: 90px;
+  background-color: none;
+  backdrop-filter: blur(10px);
+  color: #667eea;
+  border: 2px solid #667eea;
+  text-align: center;
+  padding: 5px 0;
+  border-radius: 6px;
+  position: absolute;
+  bottom: 53px;
+  left: 38px;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  z-index: 1;
+}
+
+.tooltip:hover .tooltipText {
+  opacity: 1;
+}
