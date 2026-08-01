@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import styles from "./WelcomeSection.module.css";
 
 import { useEffect, useState, type FC, type ReactNode } from "react";
@@ -12,7 +13,9 @@ const WelcomeSection: FC<{ children: ReactNode }> = function ({ children }) {
 
   useEffect(() => {
     const users = getFromLocalStorage("users");
-    const userInformation = users.filter((user) => user.id === userID);
+    const userInformation = users.filter(
+      (user: { id: string | null }) => user.id === userID,
+    );
     if (!userInformation[0]) return;
 
     setProfilePicPath(userInformation[0].profilePicPath);

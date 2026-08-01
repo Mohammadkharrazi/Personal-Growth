@@ -10,13 +10,16 @@ const DayCard: FC<props> = function ({ day }) {
 
   // filtering plans to every specific day so i can render every plan for every day
   const planForEveryDay = allPlans.filter(
-    (planObject) => planObject.day === day
+    (planObject) => planObject.day === day,
   );
 
   // function for change the display of the time from '14:20' to '02:20'
   function planHourDisplay(time: string) {
-    const hour: string = time.split(":").at(0);
-    const minutes: string = time.split(":").at(1);
+    const calcHour = time.split(":").at(0);
+    const calcMinutes = time.split(":").at(1);
+    const hour = calcHour as string;
+    const minutes = calcMinutes as string;
+
     let displayHour: number;
 
     if (+hour > 12) {

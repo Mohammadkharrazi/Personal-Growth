@@ -55,10 +55,12 @@ function reducer(state: information, action: action): information {
 
       case "noteChecked": {
         const checkedNote = state.notesArr.find(
-          (obj) => obj.id === action.payload
+          (obj) => obj.id === action.payload,
         );
+        if (!checkedNote) return state;
+
         const newNotesArr = state.notesArr.filter(
-          (obj) => obj.id !== action.payload
+          (obj) => obj.id !== action.payload,
         );
         if (action.payloadNoteCheck) {
           return { ...state, notesArr: [...newNotesArr, checkedNote] };

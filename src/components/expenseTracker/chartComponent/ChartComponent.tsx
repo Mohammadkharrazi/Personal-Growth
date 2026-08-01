@@ -1,10 +1,12 @@
 import styles from "./ChartComponent.module.css";
 
 import { Chart as ChartJS } from "chart.js/auto";
-import { useContext } from "react";
 import { Doughnut } from "react-chartjs-2";
+import { useContext } from "react";
 import { ExpenseContext } from "../../../context/ExpenseContext";
 import type { transaction } from "../../../@types/expense";
+
+ChartJS.register();
 
 function ChartComponent() {
   const { transactions } = useContext(ExpenseContext);
@@ -25,7 +27,7 @@ function ChartComponent() {
 
       return acc;
     },
-    []
+    [],
   );
 
   return (

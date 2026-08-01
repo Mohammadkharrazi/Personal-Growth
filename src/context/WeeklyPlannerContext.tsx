@@ -8,7 +8,7 @@ import {
 import type { action, contextTypes, information } from "../@types/weekly";
 import { getFromLocalStorage } from "../helpers/helpers";
 
-const WeeklyPlannerContext = createContext<contextTypes>();
+const WeeklyPlannerContext = createContext<contextTypes>({} as contextTypes);
 
 // for useReducer hook
 const initialState: information = {
@@ -74,7 +74,7 @@ function reducer(state: information, action: action): information {
         return {
           ...state,
           allPlans: state.allPlans.filter(
-            (planObject) => planObject.id !== action.payload
+            (planObject) => planObject.id !== action.payload,
           ),
         };
 

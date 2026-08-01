@@ -2,7 +2,7 @@
 import { createContext, useReducer, type FC, type ReactNode } from "react";
 import type { action, contextTypes, information } from "../@types/profile";
 
-const ProfileContext = createContext<contextTypes>();
+const ProfileContext = createContext<contextTypes>({} as contextTypes);
 
 // initial state for useReducer hook
 const initialState: information = {
@@ -51,12 +51,15 @@ function reducer(state: information, action: action): information {
           lastName: action.payload,
         };
       case "updateInterest":
+        // eslint-disable-next-line no-case-declarations
+        const interestValue = action.interestValuePayload as string;
+
         return {
           ...state,
           interests: state.interests.map((interest) =>
             interest.id === action.payload
-              ? { ...interest, value: action.interestValuePayload }
-              : interest
+              ? { ...interest, value: interestValue }
+              : interest,
           ),
         };
       case "enterFeatures":
@@ -76,7 +79,7 @@ function reducer(state: information, action: action): information {
         return {
           ...state,
           interests: state.interests.filter(
-            (interest) => interest.id !== action.payload
+            (interest) => interest.id !== action.payload,
           ),
         };
       case "removePic":
