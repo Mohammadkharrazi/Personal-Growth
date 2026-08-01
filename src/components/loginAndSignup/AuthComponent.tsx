@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import styles from "./authComponent.module.css";
+import styles from "./AuthComponent.module.css";
 import ErrorComponent from "../ErrorComponent";
 import type { FC } from "react";
 import type { authProps } from "../../@types/auth";
