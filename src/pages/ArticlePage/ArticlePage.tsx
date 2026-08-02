@@ -7,26 +7,21 @@ import Loader from "../../components/Loader/Loader";
 import ErrorComponent from "../../components/ErrorComponent";
 import WelcomeSection from "../../components/welcomeSection/WelcomeSection";
 import { useEffect, useState } from "react";
-import type { articleData, user } from "../../@types/articles";
-import { useNavigate } from "react-router";
-import { getFromLocalStorage, getUserIDFromURL } from "../../helpers/helpers";
+import type { articleData } from "../../@types/articles";
+import type { interest } from "../../@types/profile";
 
 const API_KEY = "db735642d67a440c87d68ff141bc9f45";
 
 function ArticlePage() {
-  const navigate = useNavigate();
-
-  const userID = getUserIDFromURL();
-
-  useEffect(() => {
-    if (!userID) navigate("/login");
-  }, [userID, navigate]);
-
   const [articlesData, setArticlesData] = useState<articleData[]>([]);
   const [isLoding, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const [user, setUser] = useState<user>();
   const [query, setQuery] = useState("");
+  const interests: interest[] = [
+    { id: "1234", value: "coding" },
+    { id: "4567", value: "music" },
+    { id: "8910", value: "sport" },
+  ];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,15 +30,10 @@ function ArticlePage() {
         setIsLoading(true);
         setError("");
 
-        const users: user[] = getFromLocalStorage("users");
-
-        const user = users.filter((obj) => obj.id === userID)[0];
-        setUser(user);
-
         // getting data from API
         const url =
           `https://newsapi.org/v2/everything?` +
-          `q=${query ? query : user.interests[0].value}&` +
+          `q=${query ? query : "coding"}&` +
           `apiKey=${API_KEY}`;
 
         const res = await fetch(url, { signal: controller.signal });
@@ -85,11 +75,10 @@ function ArticlePage() {
     return function () {
       controller.abort();
     };
-  }, [userID, query]);
+  }, [query]);
   return (
     <div className={styles.articlesPage}>
       <NavBar
-        userID={userID}
         firstLink="Note-List"
         secLink="Expense-Tracker"
         thirdLink="Weekly-Planner"
@@ -110,7 +99,7 @@ function ArticlePage() {
               <option defaultChecked disabled value="">
                 Filter your articles based on your interests
               </option>
-              {user?.interests.map((obj) => (
+              {interests.map((obj) => (
                 <option key={obj.id} value={obj.value}>
                   {obj.value}
                 </option>
@@ -129,12 +118,12 @@ function ArticlePage() {
               <option defaultChecked disabled value="">
                 Filter your articles based on your interests
               </option>
-              {user?.interests.map((obj) =>
+              {interests.map((obj) =>
                 obj.value ? (
                   <option key={obj.id} value={obj.value}>
                     {obj.value}
                   </option>
-                ) : undefined
+                ) : undefined,
               )}
             </select>
             <div className={styles.articleCardsContent}>

@@ -17,14 +17,17 @@ function LandingPage() {
           </div>
         </div>
         <div className={styles.navRight}>
-          <NavLink to="login">
-            <button className={`${styles.authButton} ${styles.loginBtn}`}>
+          <NavLink to="Expense-Tracker">
+            {/* <button className={`${styles.authButton} ${styles.loginBtn}`}>
               Login
             </button>
           </NavLink>
           <NavLink to="signup">
             <button className={`${styles.authButton} ${styles.signupBtn}`}>
               Sign Up
+            </button> */}
+            <button className={`${styles.authButton} ${styles.signupBtn}`}>
+              Open the App
             </button>
           </NavLink>
         </div>

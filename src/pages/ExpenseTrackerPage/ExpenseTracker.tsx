@@ -6,23 +6,22 @@ import ChartComponent from "../../components/expenseTracker/chartComponent/Chart
 import StatsSection from "../../components/expenseTracker/statsSection/StatsSection";
 import ExpenseForm from "../../components/expenseTracker/expenseForm/ExpenseForm";
 import TransactionsList from "../../components/expenseTracker/transactionList/TransactionsList";
-import { useNavigate } from "react-router";
-import { getUserIDFromURL } from "../../helpers/helpers";
-import { useEffect } from "react";
+// import { useNavigate } from "react-router";
+// import { getUserIDFromURL } from "../../helpers/helpers";
+// import { useEffect } from "react";
 
 function ExpenseTrackerPage() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
-  const userID = getUserIDFromURL();
+  // const userID = getUserIDFromURL();
 
-  useEffect(() => {
-    if (!userID) navigate("/login");
-  }, [userID, navigate]);
+  // useEffect(() => {
+  //   if (!userID) navigate("/login");
+  // }, [userID, navigate]);
 
   return (
     <div className={styles.expenseTrackerPage}>
       <NavBar
-        userID={userID}
         firstLink="Weekly-Planner"
         secLink="Note-List"
         thirdLink="Articles"

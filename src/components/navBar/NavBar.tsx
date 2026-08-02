@@ -7,8 +7,7 @@ const NavBar: FC<{
   secLink: string;
   thirdLink: string;
   fourthLink?: string;
-  userID: string | null;
-}> = function ({ firstLink, secLink, thirdLink, fourthLink, userID }) {
+}> = function ({ firstLink, secLink, thirdLink, fourthLink }) {
   return (
     <nav className={styles.navBar}>
       <div className={styles.navLeft}>
@@ -23,29 +22,17 @@ const NavBar: FC<{
         </div>
       </div>
       <div className={styles.navRight}>
-        <NavLink
-          to={`/${firstLink}?user_id=${userID}`}
-          className={styles.navLink}
-        >
+        <NavLink to={`/${firstLink}`} className={styles.navLink}>
           {firstLink.split("-").join(" ")}
         </NavLink>
-        <NavLink
-          to={`/${secLink}?user_id=${userID}`}
-          className={styles.navLink}
-        >
+        <NavLink to={`/${secLink}`} className={styles.navLink}>
           {secLink.split("-").join(" ")}
         </NavLink>
-        <NavLink
-          to={`/${thirdLink}?user_id=${userID}`}
-          className={styles.navLink}
-        >
+        <NavLink to={`/${thirdLink}`} className={styles.navLink}>
           {thirdLink.split("-").join(" ")}
         </NavLink>
         {fourthLink && (
-          <NavLink
-            to={`/${fourthLink}?user_id=${userID}`}
-            className={styles.navLink}
-          >
+          <NavLink to={`/${fourthLink}`} className={styles.navLink}>
             {fourthLink.split("-").join(" ")}
           </NavLink>
         )}

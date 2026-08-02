@@ -28,10 +28,6 @@ const ArticleCard: FC<propsForArticleCard> = function (articleData) {
             {formatDate(articleData.article.publishedAt)}
           </dd>
         </div>
-        {/* <div className={styles.cr}>
-          <dt className={styles.dt}>Reading time</dt>
-          <dd className={styles.dd}>3 minute</dd>
-        </div> */}
       </dl>
     </div>
   );
