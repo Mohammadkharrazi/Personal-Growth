@@ -8,7 +8,7 @@ const WelcomeSection: FC<{ children: ReactNode }> = function ({ children }) {
       <div className={styles.userProfileSmall}>
         <img
           className={styles.userNoProfileSvg}
-          src="../../../public/assets/account_circle_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg#img"
+          src="/account_circle_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg#img"
           alt="user-pic"
         />
         <span className={styles.tooltipText}>Go to your profile page</span>

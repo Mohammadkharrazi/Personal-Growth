@@ -10,7 +10,7 @@ function LandingPage() {
             <div className={styles.logoCircle}>
               <img
                 className={styles.logoImg}
-                src="../../../public/assets/logo-removebg-preview.png"
+                src="/logo-removebg-preview.png"
               />
             </div>
             <span className={styles.logoName}>LevelUp</span>
